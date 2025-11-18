@@ -1,0 +1,187 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider          = "mysql"
+    url               = env("DATABASE_URL")
+    shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+model Market {
+    id            Int             @id @default(autoincrement())
+    marketName    String
+    marketDate    DateTime
+    marketTime    String
+    marketVenue   String
+    marketCity    String
+    marketState   String
+    marketZip     String
+    marketCountry Country         @default(USA)
+    marketStatus  String
+    createdAt     DateTime        @default(now())
+    updatedAt     DateTime        @updatedAt
+    published     Boolean         @default(false)
+    author        User            @relation(fields: [userId], references: [id])
+    userId        Int
+    MarketVendors MarketVendors[]
+}
+
+model MarketVendors {
+    id        Int      @id @default(autoincrement())
+    marketId  Int
+    vendorId  Int
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    Market    Market   @relation(fields: [marketId], references: [id])
+    Vendor    User     @relation(fields: [vendorId], references: [id])
+
+    @@unique([marketId, vendorId])
+}
+
+model Profile {
+    id              Int       @id @default(autoincrement())
+    vendorName      String    @unique
+    subTitle        String?
+    description     String?
+    businessAddress String?
+    lastAttended    DateTime?
+    approved        Boolean   @default(false)
+    website         String?
+    facebook        String?
+    instagram       String?
+    createdAt       DateTime  @default(now())
+    updatedAt       DateTime  @updatedAt
+    user            User      @relation(fields: [userId], references: [id])
+    userId          Int
+
+    @@unique(userId)
+}
+
+model Product {
+    id                 Int             @id @default(autoincrement())
+    name               String
+    description        String
+    category           ProductCategory
+    marketPrice        Float
+    vendorSpecialPrice Float?
+    onlinePrice        Float?
+    wooId              Int
+    slug               String
+    createdAt          DateTime        @default(now())
+    author             User            @relation(fields: [userId], references: [id])
+    userId             Int
+}
+
+model ModuleToImage {
+    id         Int        @id @default(autoincrement())
+    moduleId   Int
+    moduleName String
+    url        String
+    imageId    String
+    imageType  ImageType?
+    createdAt  DateTime   @default(now())
+    updatedAt  DateTime   @updatedAt
+}
+
+model Account {
+    id                 Int       @id @default(autoincrement())
+    providerType       String
+    providerId         String
+    providerAccountId  String
+    refreshToken       String?
+    accessToken        String?
+    accessTokenExpires DateTime?
+    createdAt          DateTime  @default(now())
+    updatedAt          DateTime  @updatedAt
+    user               User      @relation(fields: [userId], references: [id])
+    userId             Int
+}
+
+model Session {
+    id           Int      @id @default(autoincrement())
+    expires      DateTime
+    sessionToken String   @unique
+    accessToken  String   @unique
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+    user         User     @relation(fields: [userId], references: [id])
+    userId       Int
+}
+
+model User {
+    id            Int             @id @default(autoincrement())
+    email         String          @unique
+    hashPassword  String
+    firstName     String
+    lastName      String
+    company       String?
+    phone         String
+    country       Country         @default(USA)
+    state         String
+    city          String
+    streetAddress String
+    zip           String
+    isActive      Boolean         @default(true)
+    isVerified    Boolean         @default(false)
+    role          Role            @default(VENDOR)
+    Account       Account[]
+    Session       Session[]
+    Profile       Profile[]
+    Market        Market[]
+    MarketVendors MarketVendors[]
+    Product       Product[]
+}
+
+model VerificationToken {
+    id      Int      @id @default(autoincrement())
+    token   String   @unique
+    expires DateTime
+    userId  Int
+
+    @@unique([token, userId])
+}
+
+model PasswordResetToken {
+    id      Int      @id @default(autoincrement())
+    token   String   @unique
+    expires DateTime
+    userId  Int
+
+    @@unique([token, userId])
+}
+
+enum Role {
+    SALESPERSON
+    ADMIN
+    VENDOR
+}
+
+enum Country {
+    USA
+}
+
+enum ImageType {
+    BANNER
+    LOGO
+    THUMBNAIL
+    APPLICATION_PDF
+}
+
+enum ProductCategory {
+    VEGGIES
+    FRUITS
+    DAIRY
+    MEAT
+    SEAFOOD
+    BAKERY
+    PANTRY
+    BEVERAGES
+    SNACKS
+}

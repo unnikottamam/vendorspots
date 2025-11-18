@@ -1,0 +1,69 @@
+Product - DONE
+-   Name
+-   Desc
+-   Prices (Online/Market/Vendor Special)
+-   Category Selection
+-   Thumbnail - 3 images
+
+Login component - DONE
+Create  a profile - DONE
+Ability to add multiple products - woo-commerce - DONE
+
+1. Wordpress - DONE
+2. Github repo - DONE
+3. Vercel account - DONE
+4. Resend - DONE
+5. Domain link - resend - DONE
+
+
+// List of vendor - New page - DONE
+-   Name, Logo, Sub title, Location
+
+// Auth pages - DONE
+-   Forgot password - DONE
+-   Verify - DONE
+-   Reset password - DONE
+
+// Product - Sales person - DONE
+-   Link to the wordpress
+-   Field - Status field
+-   Give link to Edit page
+
+// Images max - 5, 2 min - DONE
+// Application PDF
+
+Users page - display users and roles : 30-45 minutes - DONE
+Edit user page - edit email only, reset password (admin) : 1.5-2 hours
+
+Search - Vendors list (by name, phone, email) : 2 hour - DONE
+Status - Approved, send emails, then only they can create products : 2.75-3 hours - DONE
+
+Vendor API - Public : 1 hours - DONE
+-   Name
+-   Contact Info
+-   Social
+-   Description
+-   Sub title
+-   Website
+-   Banner & Logo
+
+Vendor List page - DONE
+-   Copy Button : email format for info / badge items - DONE
+Vendor - Single page - DONE
+-   Copy Button : email format for info / badge items - DONE
+-   All Info - DONE
+-   SMS Button - DONE
+    -   Modal - Text Area (Input Text)
+    -   Twilio Integration : .env : Twilio, Send Address, reply to
+-   Email Button - DONE
+    -   Modal - Subject & Body, Send Button
+
+TWILIO - Recovery code
+BWRZWMM1Y3LSH2YK5V22DT4W
+
+-   Info in the profile : 15 minutes - DONE
+-   Images - multiple : 45 minutes - DONE
+-   Loading Screen : 30- 45 minutes - DONE
+-   Edit form not mandatory : 30-45 minutes - DONE
+
+-   Filter and aproved Vendor functionality : 2.15 hours - DONE
